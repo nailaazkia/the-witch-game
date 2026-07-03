@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e8e4083e5043b341bed0da373fe36b9, type: 3}
+  m_Name: Resep_Mana
+  m_EditorClassIdentifier: Assembly-CSharp::ResepPotion
+  namaPotion: Penambah Mana
+  bahanDibutuhkan:
+  - Air
+  - Daun
+  - Rumput
+  gambarHasilPotionDapur: {fileID: -8367668612352578749, guid: aa5288776a454ed4ab2cfa4036990f47, type: 3}
+  gambarHasilPotionKasir: {fileID: 7542686640503277763, guid: 47c1142ce663b1f4594f9d10efb8b4aa, type: 3}
+  warnaCairanKuali: {r: 0.024919916, g: 0.754717, b: 0.7250505, a: 1}
