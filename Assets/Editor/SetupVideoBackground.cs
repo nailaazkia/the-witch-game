@@ -6,8 +6,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Editor utility to set up the video background for the Main Menu.
-/// Converts Background_Menu from Image to RawImage, removes old shader-based
-/// animation components, and adds the MainMenuVideoBackground script.
+/// Converts Background_Menu from Image to RawImage, removes old components,
+/// assigns menu.png as preview texture, and adds the MainMenuVideoBackground script.
 /// Use via: Tools -> Setup Video Background
 /// </summary>
 public class SetupVideoBackground : MonoBehaviour
@@ -26,7 +26,16 @@ public class SetupVideoBackground : MonoBehaviour
             return;
         }
 
-        // --- 2. Open the MainMenu scene ---
+        // --- 2. Load menu.png as the preview texture ---
+        Texture2D previewTex = AssetDatabase.LoadAssetAtPath<Texture2D>(
+            "Assets/Graphics/Backgrounds/menu.png");
+        if (previewTex == null)
+        {
+            Debug.LogWarning("Could not find menu.png for preview texture. " +
+                "Background will be white until video loads.");
+        }
+
+        // --- 3. Open the MainMenu scene ---
         string scenePath = "Assets/Scenes/MainMenu.unity";
         var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
 
@@ -37,7 +46,7 @@ public class SetupVideoBackground : MonoBehaviour
             return;
         }
 
-        // --- 3. Find Background_Menu GameObject ---
+        // --- 4. Find Background_Menu GameObject ---
         GameObject bgObj = null;
         foreach (GameObject root in scene.GetRootGameObjects())
         {
@@ -52,15 +61,6 @@ public class SetupVideoBackground : MonoBehaviour
             return;
         }
 
-        // --- 4. Remove old shader-based components ---
-        // Remove MainMenuBackgroundAnimator if present
-        var oldAnimator = bgObj.GetComponent<MainMenuBackgroundAnimator>();
-        if (oldAnimator != null)
-        {
-            DestroyImmediate(oldAnimator);
-            Debug.Log("Removed old MainMenuBackgroundAnimator component.");
-        }
-
         // --- 5. Switch from Image to RawImage ---
         // VideoPlayer outputs to a RenderTexture, which requires RawImage (not Image)
         Image oldImage = bgObj.GetComponent<Image>();
@@ -69,7 +69,6 @@ public class SetupVideoBackground : MonoBehaviour
         if (oldImage != null && rawImage == null)
         {
             // Remove the old Image component
-            // Reset material to default first (in case custom shader material was assigned)
             oldImage.material = null;
             DestroyImmediate(oldImage);
             Debug.Log("Removed old Image component.");
@@ -77,7 +76,7 @@ public class SetupVideoBackground : MonoBehaviour
             // Add RawImage
             rawImage = bgObj.AddComponent<RawImage>();
             rawImage.color = Color.white;
-            rawImage.raycastTarget = false; // Background doesn't need raycast
+            rawImage.raycastTarget = false;
             Debug.Log("Added RawImage component.");
         }
         else if (rawImage == null)
@@ -88,6 +87,13 @@ public class SetupVideoBackground : MonoBehaviour
             Debug.Log("Added RawImage component.");
         }
 
+        // Assign the preview texture to RawImage so editor view is never white
+        if (previewTex != null)
+        {
+            rawImage.texture = previewTex;
+            Debug.Log("Assigned menu.png as RawImage preview texture.");
+        }
+
         // --- 6. Add MainMenuVideoBackground script ---
         var videoBackground = bgObj.GetComponent<MainMenuVideoBackground>();
         if (videoBackground == null)
@@ -95,9 +101,15 @@ public class SetupVideoBackground : MonoBehaviour
             videoBackground = bgObj.AddComponent<MainMenuVideoBackground>();
             Debug.Log("Added MainMenuVideoBackground component.");
         }
-        else
+
+        // Assign the preview texture via SerializedObject so it persists in the scene
+        SerializedObject so = new SerializedObject(videoBackground);
+        SerializedProperty previewProp = so.FindProperty("previewTexture");
+        if (previewProp != null && previewTex != null)
         {
-            Debug.Log("MainMenuVideoBackground already present.");
+            previewProp.objectReferenceValue = previewTex;
+            so.ApplyModifiedProperties();
+            Debug.Log("Assigned menu.png as preview texture on MainMenuVideoBackground.");
         }
 
         // --- 7. Ensure RectTransform stretches to fill the screen ---
@@ -116,8 +128,8 @@ public class SetupVideoBackground : MonoBehaviour
 
         EditorUtility.DisplayDialog("Success",
             "Video background setup complete!\n\n" +
-            "• Background_Menu now uses RawImage + VideoPlayer.\n" +
-            "• Old shader animation components removed.\n" +
+            "• Background_Menu uses RawImage + VideoPlayer.\n" +
+            "• Preview texture (menu.png) assigned for editor view.\n" +
             "• Video: StreamingAssets/menu_background.mp4\n\n" +
             "Press Play to see the animated video background!",
             "OK");

@@ -2653,7 +2653,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1633399738}
   - component: {fileID: 1633399740}
-  - component: {fileID: 1633399739}
+  - component: {fileID: 1633399742}
   - component: {fileID: 1633399741}
   m_Layer: 5
   m_Name: Background_Menu
@@ -2681,36 +2681,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1633399739
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1633399737}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 2100000, guid: ddf09293296d6514f9dd58e1a893c43f, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: -1019648894370169805, guid: e1d0ae76fa4f4d34b9a4ce591434909a, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &1633399740
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2728,14 +2698,40 @@ MonoBehaviour:
   m_GameObject: {fileID: 1633399737}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efba1e7764e3d2445b3e07ad55757d88, type: 3}
+  m_Script: {fileID: 11500000, guid: e425155e5f89b9d4f8a1f7145b53568d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenuBackgroundAnimator
-  blinkIntervalMin: 2.5
-  blinkIntervalMax: 5.5
-  blinkDuration: 0.15
-  doubleBlikChance: 0.15
-  doubleBlikPause: 0.08
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuVideoBackground
+  videoFileName: menu_background.mp4
+  loop: 1
+  playbackSpeed: 1
+  previewTexture: {fileID: 2800000, guid: e1d0ae76fa4f4d34b9a4ce591434909a, type: 3}
+--- !u!114 &1633399742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633399737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 2800000, guid: e1d0ae76fa4f4d34b9a4ce591434909a, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!1 &1668732428
 GameObject:
   m_ObjectHideFlags: 0
