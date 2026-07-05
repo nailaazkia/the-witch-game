@@ -13,66 +13,86 @@ public class MainMenuManager : MonoBehaviour
     [Header("Referensi Panel Pop-up")]
     [SerializeField] private GameObject panelSettings;
     [SerializeField] private GameObject panelKonfirmasiNewGame;
+    
+    // --- TAMBAHAN BARU ---
+    [SerializeField] private GameObject panelCredit; 
+
+    [Header("Referensi Audio")]
+    [SerializeField] private Slider sliderBGM; 
+    [SerializeField] private Slider sliderSFX; 
 
     void Start()
     {
-        // Pastikan waktu game berjalan normal (tidak freeze gara-gara pause)
         Time.timeScale = 1f;
 
         // Tutup semua panel di awal game
         if (panelSettings != null) panelSettings.SetActive(false);
         if (panelKonfirmasiNewGame != null) panelKonfirmasiNewGame.SetActive(false);
+        if (panelCredit != null) panelCredit.SetActive(false);
 
-        // Cek apakah pemain sudah punya save data hari (hari > 1)
-        // Disinkronkan dengan pemanggilan SaveHari di GameManager.cs
-        int hariTersimpan = PlayerPrefs.GetInt("SaveHari", 1);
-
+        // Tombol Continue sekarang akan selalu aktif (jika reset/baru mulai, dia akan memuat Hari 1)
         if (tombolContinue != null)
         {
-            if (hariTersimpan > 1)
-            {
-                // Jika sudah pernah main sampai hari 2 atau lebih, tombol Continue aktif
-                tombolContinue.gameObject.SetActive(true);
-            }
-            else
-            {
-                // Jika masih hari 1 (pemain baru), sembunyikan tombol Continue
-                tombolContinue.gameObject.SetActive(false);
-            }
+            tombolContinue.gameObject.SetActive(true);
         }
+
+        // Memuat posisi slider sesuai dengan data volume terakhir yang tersimpan di HP/PC
+        // Angka 1f artinya default volume adalah 100%
+        if (sliderBGM != null) sliderBGM.value = PlayerPrefs.GetFloat("VolumeBGM", 1f);
+        if (sliderSFX != null) sliderSFX.value = PlayerPrefs.GetFloat("VolumeSFX", 1f);
     }
 
-    // --- FUNGSI TOMBOL CONTINUE ---
+    // --- FUNGSI AUDIO ---
+    // Fungsi ini dipanggil secara otomatis setiap kali pemain menggeser slider
+    public void UbahVolumeBGM(float nilai)
+    {
+        PlayerPrefs.SetFloat("VolumeBGM", nilai);
+        PlayerPrefs.Save();
+    }
+
+    public void UbahVolumeSFX(float nilai)
+    {
+        PlayerPrefs.SetFloat("VolumeSFX", nilai);
+        PlayerPrefs.Save();
+    }
+
+    // --- FUNGSI CREDIT ---
+    public void BukaCredit()
+    {
+        if (panelSettings != null) panelSettings.SetActive(false); // Tutup settings sementara agar tidak menumpuk
+        if (panelCredit != null) panelCredit.SetActive(true);      // Buka panel credit
+    }
+
+    public void TutupCredit()
+    {
+        if (panelCredit != null) panelCredit.SetActive(false);     // Tutup panel credit
+        if (panelSettings != null) panelSettings.SetActive(true);  // Buka kembali panel settings
+    }
+
+    // --- FUNGSI LAMA ---
     public void KlikContinue()
     {
-        // Langsung muat scene gameplay, GameManager akan otomatis membaca data hari terakhir
         SceneManager.LoadScene(namaSceneGameplay);
     }
 
-    // --- FUNGSI TOMBOL NEW GAME ---
     public void KlikNewGame()
     {
         int hariTersimpan = PlayerPrefs.GetInt("SaveHari", 1);
-
         if (hariTersimpan > 1)
         {
-            // Jika ada data lama, munculkan pop-up konfirmasi dulu agar tidak tidak sengaja terhapus
             if (panelKonfirmasiNewGame != null) panelKonfirmasiNewGame.SetActive(true);
         }
         else
         {
-            // Jika benar-benar baru pertama kali main, langsung mulai tanpa konfirmasi
             EksekusiMulaiBaru();
         }
     }
 
-    // Fungsi yang dipanggil jika pemain menekan "YA" di panel konfirmasi
     public void KonfirmasiMulaiBaru()
     {
         EksekusiMulaiBaru();
     }
 
-    // Fungsi yang dipanggil jika pemain menekan "BATAL" di panel konfirmasi
     public void BatalMulaiBaru()
     {
         if (panelKonfirmasiNewGame != null) panelKonfirmasiNewGame.SetActive(false);
@@ -80,15 +100,21 @@ public class MainMenuManager : MonoBehaviour
 
     private void EksekusiMulaiBaru()
     {
-        // Reset semua data permainan sesuai dengan logika ResetDataPermainan() di GameManager.cs
+        // Simpan pengaturan volume suara agar tidak ikut terhapus saat reset game
+        float simpanBGM = PlayerPrefs.GetFloat("VolumeBGM", 1f);
+        float simpanSFX = PlayerPrefs.GetFloat("VolumeSFX", 1f);
+
         PlayerPrefs.DeleteAll(); 
+
+        // Kembalikan volume & pastikan mulai dari Hari 1
+        PlayerPrefs.SetFloat("VolumeBGM", simpanBGM);
+        PlayerPrefs.SetFloat("VolumeSFX", simpanSFX);
+        PlayerPrefs.SetInt("SaveHari", 1);
         PlayerPrefs.Save();
 
-        // Muat ulang scene bermain dari awal (Hari 1)
         SceneManager.LoadScene(namaSceneGameplay);
     }
 
-    // --- FUNGSI TOMBOL SETTINGS ---
     public void BukaSettings()
     {
         if (panelSettings != null) panelSettings.SetActive(true);
@@ -99,7 +125,6 @@ public class MainMenuManager : MonoBehaviour
         if (panelSettings != null) panelSettings.SetActive(false);
     }
 
-    // --- FUNGSI TOMBOL QUIT ---
     public void KeluarGame()
     {
         Debug.Log("Pemain keluar dari game.");
