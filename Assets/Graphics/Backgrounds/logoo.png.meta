@@ -1,28 +1,28 @@
 fileFormatVersion: 2
-guid: 71cae43be86903745b75fcb63ea3c600
+guid: 4a7e0e3386ea7a64995ee1f407a9e1a6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5655360227361249489
-    second: BUKA (5)_0
+      213: 152135487843868097
+    second: BUKA (6)_0
   - first:
-      213: 8851640372373636451
-    second: BUKA (5)_1
+      213: -1175372474071225191
+    second: BUKA (6)_1
   - first:
-      213: -4551771823929649152
-    second: BUKA (5)_2
+      213: -7006630654221063133
+    second: BUKA (6)_2
   - first:
-      213: -6265080947445582600
-    second: BUKA (5)_3
+      213: 2532964638964522958
+    second: BUKA (6)_3
   - first:
-      213: -8097498845469505004
-    second: BUKA (5)_4
+      213: 7994455512636050604
+    second: BUKA (6)_4
   - first:
-      213: 7859854114248347707
-    second: BUKA (5)_5
+      213: -3623595935054855043
+    second: BUKA (6)_5
   - first:
-      213: -5617794432492705394
-    second: BUKA (5)_6
+      213: 8027756835949402133
+    second: BUKA (6)_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -131,13 +131,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BUKA (5)_0
+      name: BUKA (6)_0
       rect:
         serializedVersion: 2
-        x: 258
-        y: 938
-        width: 949
-        height: 342
+        x: 267
+        y: 963
+        width: 997
+        height: 317
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -146,14 +146,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f27a24b26df1481b0800000000000000
-      internalID: -5655360227361249489
+      spriteID: 1cd1aae8b6e7c1200800000000000000
+      internalID: 152135487843868097
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BUKA (5)_1
+      name: BUKA (6)_1
       rect:
         serializedVersion: 2
         x: 648
@@ -168,14 +168,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 36546da450857da70800000000000000
-      internalID: 8851640372373636451
+      spriteID: 99c663456fc30bfe0800000000000000
+      internalID: -1175372474071225191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BUKA (5)_2
+      name: BUKA (6)_2
       rect:
         serializedVersion: 2
         x: 800
@@ -190,14 +190,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0089a0874abd4d0c0800000000000000
-      internalID: -4551771823929649152
+      spriteID: 32c6aceea8273ce90800000000000000
+      internalID: -7006630654221063133
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BUKA (5)_3
+      name: BUKA (6)_3
       rect:
         serializedVersion: 2
         x: 285
@@ -212,14 +212,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8f430767216fd09a0800000000000000
-      internalID: -6265080947445582600
+      spriteID: ecf1b1e3be5e62320800000000000000
+      internalID: 2532964638964522958
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BUKA (5)_4
+      name: BUKA (6)_4
       rect:
         serializedVersion: 2
         x: 400
@@ -234,14 +234,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 41a87a2d3b7ef9f80800000000000000
-      internalID: -8097498845469505004
+      spriteID: cacc55baee202fe60800000000000000
+      internalID: 7994455512636050604
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BUKA (5)_5
+      name: BUKA (6)_5
       rect:
         serializedVersion: 2
         x: 860
@@ -256,20 +256,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b305a227cafc31d60800000000000000
-      internalID: 7859854114248347707
+      spriteID: d74818912b666bdc0800000000000000
+      internalID: -3623595935054855043
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BUKA (5)_6
+      name: BUKA (6)_6
       rect:
         serializedVersion: 2
         x: 951
         y: 975
-        width: 229
-        height: 136
+        width: 288
+        height: 137
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -278,8 +278,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e89ea1e5ab59902b0800000000000000
-      internalID: -5617794432492705394
+      spriteID: 5185af53f42586f60800000000000000
+      internalID: 8027756835949402133
       vertices: []
       indices: 
       edges: []
@@ -288,7 +288,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f40ddd984f8ce804e9b794b9cb68af4a
+    spriteID: 0c1adcb10a5c1714186ea671f93e1aa2
     internalID: 0
     vertices: []
     indices: 
@@ -298,13 +298,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BUKA (5)_0: -5655360227361249489
-      BUKA (5)_1: 8851640372373636451
-      BUKA (5)_2: -4551771823929649152
-      BUKA (5)_3: -6265080947445582600
-      BUKA (5)_4: -8097498845469505004
-      BUKA (5)_5: 7859854114248347707
-      BUKA (5)_6: -5617794432492705394
+      BUKA (6)_0: 152135487843868097
+      BUKA (6)_1: -1175372474071225191
+      BUKA (6)_2: -7006630654221063133
+      BUKA (6)_3: 2532964638964522958
+      BUKA (6)_4: 7994455512636050604
+      BUKA (6)_5: -3623595935054855043
+      BUKA (6)_6: 8027756835949402133
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -4,8 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuManager : MonoBehaviour
 {
-    [Header("Nama Scene Gameplay")]
+    [Header("Nama Scene Gameplay & Opening")]
     [SerializeField] private string namaSceneGameplay = "Gameplay";
+    [SerializeField] private string namaSceneOpening = "OpeningScene";
 
     [Header("Referensi Tombol Utama")]
     [SerializeField] private Button tombolContinue;
@@ -77,10 +78,10 @@ public class MainMenuManager : MonoBehaviour
 
     public void KlikNewGame()
     {
-        int hariTersimpan = PlayerPrefs.GetInt("SaveHari", 1);
-        if (hariTersimpan > 1)
+        // Selalu tampilkan panel konfirmasi setiap kali tombol Game Baru diklik
+        if (panelKonfirmasiNewGame != null)
         {
-            if (panelKonfirmasiNewGame != null) panelKonfirmasiNewGame.SetActive(true);
+            panelKonfirmasiNewGame.SetActive(true);
         }
         else
         {
@@ -110,9 +111,10 @@ public class MainMenuManager : MonoBehaviour
         PlayerPrefs.SetFloat("VolumeBGM", simpanBGM);
         PlayerPrefs.SetFloat("VolumeSFX", simpanSFX);
         PlayerPrefs.SetInt("SaveHari", 1);
+        PlayerPrefs.SetInt("SudahLihatOpening", 0); // Reset status opening agar diputar ulang saat New Game
         PlayerPrefs.Save();
 
-        SceneManager.LoadScene(namaSceneGameplay);
+        SceneManager.LoadScene(namaSceneOpening); // Muat Opening Scene terlebih dahulu
     }
 
     public void BukaSettings()

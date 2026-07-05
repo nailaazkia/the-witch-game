@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 7339e2b052fd4444c9e23776bbc0ba9c
   - enabled: 1
+    path: Assets/Scenes/OpeningScene.unity
+    guid: 43a1c4eb3dcf22549ba63f658eeb59f8
+  - enabled: 1
     path: Assets/Scenes/JualBeli.unity
     guid: 3e2d5e405baeb354bbc7ad7471d5b6af
   m_configObjects:
